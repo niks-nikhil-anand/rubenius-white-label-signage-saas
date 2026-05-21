@@ -1,10 +1,16 @@
 import {
+  Activity,
   BarChart3,
+  Boxes,
   Brush,
   CalendarDays,
   CloudUpload,
+  CreditCard,
+  FileSpreadsheet,
   Images,
+  LayoutDashboard,
   ListMusic,
+  Lock,
   Monitor,
   Palette,
   Send,
@@ -335,3 +341,177 @@ export type FullFeature = {
   title: string;
   blurb: string;
 };
+
+export const allFeatures: FullFeature[] = [
+  {
+    id: "content",
+    icon: Images,
+    tone: "blue",
+    title: "Content management",
+    blurb: "Upload, organise, tag, and search every asset from one library.",
+  },
+  {
+    id: "playlists",
+    icon: ListMusic,
+    tone: "violet",
+    title: "Playlist builder",
+    blurb: "Drag-and-drop sequencing with per-item duration and transitions.",
+  },
+  {
+    id: "screens",
+    icon: Monitor,
+    tone: "emerald",
+    title: "Screen management",
+    blurb: "Live status, remote reboot, refresh, screenshot — for every device.",
+  },
+  {
+    id: "schedules",
+    icon: CalendarDays,
+    tone: "amber",
+    title: "Smart scheduling",
+    blurb: "Day-parting, recurring rules, timezone-aware, conflict detection.",
+  },
+  {
+    id: "analytics",
+    icon: BarChart3,
+    tone: "pink",
+    title: "Analytics & reporting",
+    blurb: "Plays, uptime, content performance, exportable as CSV or PDF.",
+  },
+  {
+    id: "tenancy",
+    icon: Boxes,
+    tone: "cyan",
+    title: "Multi-tenant architecture",
+    blurb: "Row-level isolation, per-tenant quotas, instant provisioning.",
+  },
+  {
+    id: "branding",
+    icon: Palette,
+    tone: "violet",
+    title: "White-label branding",
+    blurb: "Logo, colors, custom domain with SSL, branded emails.",
+  },
+  {
+    id: "billing",
+    icon: CreditCard,
+    tone: "emerald",
+    title: "Subscription billing",
+    blurb: "Razorpay, GST invoicing, 3 tiers, dunning, refunds.",
+  },
+  {
+    id: "rbac",
+    icon: Lock,
+    tone: "blue",
+    title: "Role-based access",
+    blurb: "Super admin, tenant admin, editor, viewer — granular permissions.",
+  },
+  {
+    id: "realtime",
+    icon: Activity,
+    tone: "pink",
+    title: "Real-time monitoring",
+    blurb: "WebSocket heartbeats, live status changes, instant alerts.",
+  },
+  {
+    id: "layouts",
+    icon: LayoutDashboard,
+    tone: "amber",
+    title: "Multi-zone layouts",
+    blurb: "Split-screen, portrait, landscape, custom regions per playlist.",
+  },
+  {
+    id: "pop",
+    icon: FileSpreadsheet,
+    tone: "cyan",
+    title: "Proof-of-play reports",
+    blurb: "Per-screen, per-asset, per-campaign — auditable down to the second.",
+  },
+];
+
+export const featuresPageShowcase: {
+  id: string;
+  overline: string;
+  title: string;
+  description: string;
+  bullets: string[];
+  mockup: "library" | "screens" | "schedules" | "overview";
+}[] = [
+  {
+    id: "multi-tenant",
+    overline: "Multi-tenant by design",
+    title: "Built for AV operators with many clients.",
+    description:
+      "Every tenant gets a fully isolated workspace — their own users, content, screens, branding, and billing. Provision a new client in 30 seconds.",
+    bullets: [
+      "Row-level data isolation in PostgreSQL",
+      "Per-tenant storage and screen quotas",
+      "One super-admin console to manage all tenants",
+      "Custom subdomain per tenant out of the box",
+    ],
+    mockup: "overview",
+  },
+  {
+    id: "white-label",
+    overline: "Your brand. Your platform.",
+    title: "Sell signage as a service — under your name.",
+    description:
+      "Pro and Enterprise plans let you replace every Rubenius logo, color, and domain with your own. Your clients see your brand, not ours.",
+    bullets: [
+      "Custom logo and favicon in the dashboard",
+      "Hex color palette applied platform-wide",
+      "Custom domain with automatic SSL (Enterprise)",
+      "Branded transactional emails from your domain",
+    ],
+    mockup: "library",
+  },
+  {
+    id: "realtime",
+    overline: "Real-time, not nearly-real-time",
+    title: "Know what's playing — to the second.",
+    description:
+      "Every player sends a WebSocket heartbeat every 30 seconds. Status changes propagate to your dashboard instantly. No polling, no delays.",
+    bullets: [
+      "WebSocket heartbeats from every player",
+      "Instant playlist push (sub-second on LAN)",
+      "Live screen status, with offline detection in 90s",
+      "Real-time alerts via email or webhook",
+    ],
+    mockup: "screens",
+  },
+];
+
+export const aboutStats = [
+  { value: "3", label: "Months to build" },
+  { value: "2", label: "Engineers" },
+  { value: "100%", label: "AI-assisted" },
+  { value: "Bhubaneswar", label: "Made in" },
+];
+
+export const techStack = [
+  "Next.js 16",
+  "React 19",
+  "TypeScript",
+  "NestJS",
+  "PostgreSQL",
+  "Redis",
+  "AWS Mumbai",
+  "BrightSign",
+  "Razorpay",
+  "Tailwind 4",
+];
+
+export const teamMembers = [
+  {
+    initials: "ND",
+    name: "Nikhil Anand",
+    role: "Founding engineer · Aivorn",
+    avatarTone: "from-indigo-500 to-violet-600",
+  },
+  {
+    initials: "AT",
+    name: "Aivorn Team",
+    role: "AI-assisted product engineering",
+    avatarTone: "from-pink-500 to-rose-500",
+  },
+];

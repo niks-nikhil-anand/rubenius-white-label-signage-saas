@@ -7,11 +7,20 @@ import { DashboardMockup } from "@/components/root/dashboard-mockup";
 import { showcaseFeatures } from "@/lib/marketing-data";
 import { cn } from "@/lib/utils";
 
-export function FeatureShowcase() {
+type ShowcaseItem = {
+  id: string;
+  overline: string;
+  title: string;
+  description: string;
+  bullets: string[];
+  mockup: "library" | "screens" | "schedules" | "overview";
+};
+
+export function FeatureShowcase({ items = showcaseFeatures }: { items?: ShowcaseItem[] }) {
   return (
     <section className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl space-y-28 px-4 sm:px-6 lg:space-y-36 lg:px-8">
-        {showcaseFeatures.map((f, idx) => {
+        {items.map((f, idx) => {
           const imageLeft = idx % 2 === 0;
           return (
             <div
