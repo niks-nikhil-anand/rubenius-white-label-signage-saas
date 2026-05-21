@@ -1,14 +1,16 @@
-import { FolderPlus, HardDrive, Image as ImageIcon, Upload } from "lucide-react";
+import { FilmIcon, FolderPlus, HardDrive, Images, Upload } from "lucide-react";
 
-import { ContentTable } from "@/components/dashboard/content-table";
+import { ContentView } from "@/components/dashboard/content-view";
 import { MetricCard } from "@/components/dashboard/metric-card";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Button } from "@/components/ui/button";
 import { mediaItems } from "@/lib/mock-content";
 import { formatNumber } from "@/lib/format";
+import { subscription } from "@/lib/mock-billing";
 
 export default function ContentPage() {
   const totalSizeMb = mediaItems.reduce((acc, m) => acc + m.sizeMb, 0);
+  const totalSizeGb = totalSizeMb / 1024;
   const videoCount = mediaItems.filter((m) => m.type === "video").length;
   const imageCount = mediaItems.filter((m) => m.type === "image").length;
 
@@ -23,7 +25,7 @@ export default function ContentPage() {
               <FolderPlus className="h-4 w-4" />
               New folder
             </Button>
-            <Button>
+            <Button className="bg-linear-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:from-indigo-700 hover:to-violet-700">
               <Upload className="h-4 w-4" />
               Upload media
             </Button>
@@ -35,31 +37,39 @@ export default function ContentPage() {
         <MetricCard
           label="Total assets"
           value={formatNumber(mediaItems.length)}
-          icon={ImageIcon}
+          icon={Images}
+          tone="blue"
           hint="across all folders"
         />
         <MetricCard
           label="Videos"
           value={formatNumber(videoCount)}
-          icon={ImageIcon}
+          icon={FilmIcon}
+          tone="pink"
           hint={`${imageCount} images`}
-        />
-        <MetricCard
-          label="Storage used"
-          value={`${(totalSizeMb / 1024).toFixed(2)} GB`}
-          icon={HardDrive}
-          hint="of 1 TB included"
         />
         <MetricCard
           label="Uploaded this month"
           value="14"
           icon={Upload}
+          tone="violet"
           delta={{ value: "+22%", direction: "up" }}
           hint="vs last month"
         />
+        <MetricCard
+          label="Storage"
+          value={`${totalSizeGb.toFixed(2)} GB`}
+          icon={HardDrive}
+          tone="amber"
+          progress={{
+            value: Math.round(totalSizeGb * 10) / 10,
+            total: subscription.storageGb,
+            unit: " GB",
+          }}
+        />
       </div>
 
-      <ContentTable items={mediaItems} />
+      <ContentView items={mediaItems} />
     </div>
   );
 }

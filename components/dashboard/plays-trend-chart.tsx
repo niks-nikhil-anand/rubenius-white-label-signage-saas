@@ -23,6 +23,10 @@ export function PlaysTrendChart({ data }: { data: Datum[] }) {
             <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={0.35} />
             <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0} />
           </linearGradient>
+          <linearGradient id="playsStroke" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="var(--chart-1)" />
+            <stop offset="100%" stopColor="var(--chart-2)" />
+          </linearGradient>
         </defs>
         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
         <XAxis
@@ -43,17 +47,20 @@ export function PlaysTrendChart({ data }: { data: Datum[] }) {
           contentStyle={{
             background: "var(--popover)",
             border: "1px solid var(--border)",
-            borderRadius: 8,
+            borderRadius: 10,
             fontSize: 12,
+            boxShadow: "var(--shadow-dropdown)",
           }}
+          labelStyle={{ fontWeight: 600, color: "var(--foreground)" }}
           formatter={(value) => [formatNumber(value as number), "Plays"]}
         />
         <Area
           type="monotone"
           dataKey="plays"
-          stroke="var(--chart-1)"
-          strokeWidth={2}
+          stroke="url(#playsStroke)"
+          strokeWidth={2.5}
           fill="url(#playsFill)"
+          activeDot={{ r: 5, fill: "var(--chart-1)", stroke: "var(--background)", strokeWidth: 2 }}
         />
       </AreaChart>
     </ResponsiveContainer>
